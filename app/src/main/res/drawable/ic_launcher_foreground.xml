@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- tall caption frame -->
+    <path android:fillColor="#000000" android:pathData="M41,25h26a4,4 0 0 1 4,4v50a4,4 0 0 1 -4,4h-26a4,4 0 0 1 -4,-4v-50a4,4 0 0 1 4,-4z"/>
+    <!-- running transcript lines -->
+    <path android:fillColor="#FFFFFF" android:pathData="M42,31h22a1.5,1.5 0 0 1 0,3h-22a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42,37h15a1.5,1.5 0 0 1 0,3h-15a1.5,1.5 0 0 1 0,-3z"/>
+    <!-- video in the middle -->
+    <path android:fillColor="#5B4A86" android:pathData="M37,45h34v20h-34z"/>
+    <!-- popped word -->
+    <path android:fillColor="#F2B705" android:pathData="M45,57h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z"/>
+</vector>

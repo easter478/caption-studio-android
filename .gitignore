@@ -1,0 +1,17 @@
+.gradle/
+build/
+app/build/
+app/.cxx/
+.kotlin/
+local.properties
+signing/
+*.keystore
+releases/
+*.apk
+*.aab
+NOTES.md
+mockup/
+test/models/
+test/*.aiff
+test/hindi-test.mp4
+.DS_Store
