@@ -268,19 +268,17 @@ private fun StyleTab(vm: AppVm, p: Project) {
             Txt(fmtDur(pos), Type.label, t.mute)
         }
 
+        val clock = rememberSampleClock()
         Label("Look")
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Look.entries.forEach { lk ->
-                Panel(Modifier.width(150.dp), selected = st.look == lk, onClick = { set { it.copy(look = lk) } }) {
-                    Column(Modifier.padding(12.dp)) {
-                        Txt(lk.title, Type.bodyStrong.copy(fontSize = Type.small.fontSize))
-                        Txt(lk.sub, Type.small.copy(fontSize = Type.label.fontSize), t.mute, Modifier.padding(top = 4.dp))
-                    }
-                }
-            }
-        }
+        LookPicker(vm.sampler, st, clock) { lk -> set { it.copy(look = lk) } }
+        Label("Effect when words appear")
+        EntrancePicker(vm.sampler, st, clock) { e -> set { it.copy(entrance = e) } }
 
-        if (st.look == Look.TICKER) {
+        if (st.look.lockup) {
+            Label("Full transcript above the video")
+            ChipFlow { listOf(false to "Off", true to "On").forEach { (on, l) -> Chip(l, st.topOn == on, { set { it.copy(topOn = on) } }) } }
+        }
+        if (st.look == Look.TICKER || (st.look.lockup && st.topOn)) {
             Panel(Modifier.fillMaxWidth().padding(top = 14.dp)) {
                 Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp)) {
                     Label("Top transcript in")
@@ -298,7 +296,13 @@ private fun StyleTab(vm: AppVm, p: Project) {
                     Label("Words at a time")
                     ChipFlow { (1..3).forEach { n -> Chip("$n", st.wordsAtOnce == n, { set { it.copy(wordsAtOnce = n) } }) } }
                 }
-                if (st.look != Look.PLAIN) {
+                if (st.look.hasScript) {
+                    Label("Script word colour")
+                    ChipFlow { listOf(Highlight.SCRIPT to "Red", Highlight.COLOR to "Yellow", Highlight.OFF to "White").forEach { (h, l) -> Chip(l, st.highlight == h, { set { it.copy(highlight = h) } }) } }
+                }
+                if (st.look.lockup) Txt(if (st.look.hasScript) "Words you tap in the transcript become the script word. The rest are picked for you."
+                    else "Words you tap in the transcript become the big word. The rest are picked for you.", Type.small, t.mute, Modifier.padding(top = 10.dp))
+                else if (st.look != Look.PLAIN) {
                     Label("Words you tapped")
                     ChipFlow { Highlight.entries.forEach { h -> Chip(h.title, st.highlight == h, { set { it.copy(highlight = h) } }) } }
                 }

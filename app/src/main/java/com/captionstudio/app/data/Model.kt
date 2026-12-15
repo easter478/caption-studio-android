@@ -47,9 +47,33 @@ data class Line(val id: Long, val start: Long, val end: Long, val layers: Map<St
 
 enum class Look(val title: String, val sub: String) {
     TICKER("Top transcript + word pop", "Full lines above, 1–3 words on the video"),
+    MIX("Shorts mix", "Changes layout every few words"),
+    RED_BELOW("Script below", "Red script word over the bottom of a big one"),
+    RED_TOP("Script on top", "Red script word over the top of a big one"),
+    BESIDE("Small beside", "Small words stacked left of a big one"),
+    ABOVE("Small above", "Small words over a big one"),
+    BELOW("Small below", "Small words under a big one"),
     BIG("Big words", "Large words in the middle of the video"),
     KARAOKE("Karaoke line", "Whole line, words light up as spoken"),
-    PLAIN("Plain subtitles", "Classic line at the bottom"),
+    PLAIN("Plain subtitles", "Classic line at the bottom");
+
+    /** Looks built from a big word with small and script words arranged around it. */
+    val lockup get() = this in MIX..BELOW
+    /** Lockup looks that use the script word. */
+    val hasScript get() = this == MIX || this == RED_BELOW || this == RED_TOP
+}
+
+/** How captions come in. ms = how long one word takes to arrive. */
+enum class Entrance(val title: String, val ms: Int) {
+    NONE("None", 0),
+    FADE("Fade", 140),
+    POP("Pop", 160),
+    ZOOM_IN("Zoom in", 280),
+    ZOOM_OUT("Zoom out", 280),
+    BOUNCE("Bounce", 420),
+    SLIDE("Slide up", 240),
+    TILT("Swing", 380),
+    SLOW_ZOOM("Slow zoom", 200),
 }
 
 enum class Highlight(val title: String) { SCRIPT("Red script"), COLOR("Yellow"), OFF("No highlight") }
@@ -64,6 +88,8 @@ data class Style(
     val videoPos: VideoPos = VideoPos.MIDDLE,
     val topSize: Float = 0.4f,   // 0..1
     val popSize: Float = 0.4f,   // 0..1
+    val entrance: Entrance = Entrance.POP,
+    val topOn: Boolean = false,  // lockup looks: also show the running transcript above the video
 )
 
 const val KEY_SRC = "src"
@@ -91,6 +117,7 @@ data class Project(
             put("look", style.look.name); put("topLayer", style.topLayer); put("popLayer", style.popLayer)
             put("wordsAtOnce", style.wordsAtOnce); put("highlight", style.highlight.name); put("videoPos", style.videoPos.name)
             put("topSize", style.topSize.toDouble()); put("popSize", style.popSize.toDouble())
+            put("entrance", style.entrance.name); put("topOn", style.topOn)
         })
         put("lines", JSONArray().apply {
             lines.forEach { l ->
@@ -120,6 +147,8 @@ data class Project(
                 highlight = runCatching { Highlight.valueOf(st.optString("highlight")) }.getOrDefault(Highlight.SCRIPT),
                 videoPos = runCatching { VideoPos.valueOf(st.optString("videoPos")) }.getOrDefault(VideoPos.MIDDLE),
                 topSize = st.optDouble("topSize", 0.4).toFloat(), popSize = st.optDouble("popSize", 0.4).toFloat(),
+                entrance = runCatching { Entrance.valueOf(st.optString("entrance")) }.getOrDefault(Entrance.POP),
+                topOn = st.optBoolean("topOn", false),
             )
             val la = o.getJSONArray("layers")
             val ls = o.getJSONArray("lines")

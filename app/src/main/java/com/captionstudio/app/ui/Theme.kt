@@ -34,17 +34,19 @@ data class Tokens(
     val link: Color,
     val halo: Color,
     val danger: Color,
+    /** Stand-in for video behind caption samples: always dark enough for white captions. */
+    val screen: Color,
 )
 
 val LightTokens = Tokens(
     dark = false, bg = Color(0xFFF1F2F4), ink = Color(0xFF16181D), mute = Color(0xFF565B66),
     tint = Color(0x0B16181D), line = Color(0x1F16181D), acc = Color(0xFFF2B705), accInk = Color(0xFF1A1400),
-    link = Color(0xFF3346D3), halo = Color(0x47F2B705), danger = Color(0xFFC62828),
+    link = Color(0xFF3346D3), halo = Color(0x47F2B705), danger = Color(0xFFC62828), screen = Color(0xFF4A5160),
 )
 val DarkTokens = Tokens(
     dark = true, bg = Color(0xFF0F1115), ink = Color(0xFFECEEF2), mute = Color(0xFFA3A9B5),
     tint = Color(0x0EFFFFFF), line = Color(0x1FFFFFFF), acc = Color(0xFFF7C325), accInk = Color(0xFF1A1400),
-    link = Color(0xFF9AA6FF), halo = Color(0x40F7C325), danger = Color(0xFFFF8A80),
+    link = Color(0xFF9AA6FF), halo = Color(0x40F7C325), danger = Color(0xFFFF8A80), screen = Color(0xFF1C2029),
 )
 
 val LocalTokens = staticCompositionLocalOf { LightTokens }

@@ -48,7 +48,10 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     private val ctx: Context get() = getApplication()
     private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
     val store = ProjectStore(app)
-    val renderer by lazy { CaptionRenderer(CaptionFonts(app)) }
+    private val captionFonts by lazy { CaptionFonts(app) }
+    val renderer by lazy { CaptionRenderer(captionFonts) }
+    /** Small moving samples on the Style tab. */
+    val sampler by lazy { CaptionRenderer(captionFonts) }
 
     var screen by mutableStateOf<Screen>(Screen.Home)
     var projects by mutableStateOf(store.list())
@@ -289,7 +292,7 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         work = viewModelScope.launch {
             try {
                 val names = if (srt) withContext(Dispatchers.IO) { Exporter.exportSrt(ctx, p) { Languages.layerShort(p, it) } } else emptyList()
-                val uri = if (burn) Exporter.exportVideo(ctx, p, renderer, height) { f -> exportState = exportState.copy(progress = f) } else null
+                val uri = if (burn) Exporter.exportVideo(ctx, p, CaptionRenderer(captionFonts), height) { f -> exportState = exportState.copy(progress = f) } else null
                 exportState = ExportState(done = uri, srt = names)
             } catch (e: Exception) {
                 exportState = if (e is kotlinx.coroutines.CancellationException) ExportState() else ExportState(error = e.message ?: "Export failed.")

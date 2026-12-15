@@ -64,7 +64,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
     }
 
-    /** Test hooks (adb): --es demoVideo <file in the app's external files dir>, --es demoTab 0|1|2, --es demoProject <id>. */
+    /** Test hooks (adb): --es demoVideo <file in the app's external files dir>, --es demoTab 0|1|2, --es demoProject <id>,
+     *  with demoProject also --es demoLook <Look> and --es demoEffect <Entrance>. */
     private fun handleIntent(first: Boolean) {
         if (!first) return
         val i = intent ?: return
@@ -78,6 +79,9 @@ class MainActivity : ComponentActivity() {
         }
         i.getStringExtra("demoProject")?.let { id ->
             val p = if (id == "latest") vm.projects.firstOrNull() else vm.project(id)
+            if (p != null) vm.update(p.copy(style = p.style.copy(
+                look = com.captionstudio.app.data.Look.entries.firstOrNull { it.name == i.getStringExtra("demoLook") } ?: p.style.look,
+                entrance = com.captionstudio.app.data.Entrance.entries.firstOrNull { it.name == i.getStringExtra("demoEffect") } ?: p.style.entrance)))
             if (p != null) vm.screen = Screen.Editor(p.id, i.getStringExtra("demoTab")?.toIntOrNull() ?: 0)
         }
         i.getStringExtra("demoTheme")?.let { vm.setTheme(it) }

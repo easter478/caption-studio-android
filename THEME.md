@@ -15,9 +15,10 @@ Light and dark only (chosen 2026-12-14). Source of truth for the Android build; 
 | line (hairlines) | rgba(22,24,29,.12) | rgba(255,255,255,.12) |
 | acc (subtitle yellow) | #F2B705 | #F7C325 |
 | acc-ink (text on yellow) | #1A1400 | #1A1400 |
+| screen (video stand-in behind caption samples) | #4A5160 | #1C2029 |
 | link/focus | #3346D3 | #9AA6FF |
 
-Caption colours (same in both themes): white #FFFFFF with dark text shadow, emphasis red script #FF5A4E (Kalam), emphasis yellow #FFD23F.
+Caption colours (same in both themes): white #FFFFFF with dark text shadow, emphasis red script #FF5A4E (Kalam), emphasis yellow #FFD23F, lockup script red #F21B24 (Great Vibes; Kalam for Devanagari).
 
 Type: Archivo (UI, Latin captions) · Hind (Devanagari) · Hind Madurai (Tamil) · Kalam (red script emphasis). Sizes 13 / 14 / 15 / 16–17 / 21.
 Radius: chips 18, cards 18, buttons 16. Touch targets ≥ 44 px.

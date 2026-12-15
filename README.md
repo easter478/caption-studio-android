@@ -2,7 +2,7 @@
 
 An Android app that turns what people say in a video into captions, translates them, and burns them into a tall 9:16 video for Shorts and Reels.
 
-It is built around one popular Shorts look: the video sits in the middle of a black 9:16 frame, the running transcript builds up above it, and one to three spoken words pop up on the video as they are said. Words you tap are drawn bigger in a red handwritten font.
+It is built around the caption styles popular in Shorts: a heavy capital word on the video, tiny words tucked around it, and a red calligraphy word overlapping it, each arriving as it is spoken. There are ten looks and eight entrance effects such as zoom in and zoom out.
 
 Everything runs on the phone. Speech recognition uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and translation uses Google ML Kit's on-device translator, so your videos are never uploaded.
 
@@ -25,8 +25,10 @@ Everything runs on the phone. Speech recognition uses [whisper.cpp](https://gith
   - nudge a line's start or end by 0.1 s
   - join a line with the next one, or delete it
   - add or remove languages later
-- **Highlights words you tap:** they pop on the video in red script or yellow.
-- **Four looks:** top transcript + word pop, big words, karaoke line, and plain subtitles. You choose the language for each caption layer, how many words show at a time, the text size, and where the video sits.
+- **Highlights words you tap:** depending on the look, a tapped word becomes the red script word, the big word, or turns yellow.
+- **Ten looks:** six are built like the captions in popular Shorts, with a heavy capital word, tiny words tucked around it and a red calligraphy word overlapping it (Shorts mix, Script below, Script on top, Small beside, Small above, Small below). The other four are top transcript + word pop, big words, karaoke line, and plain subtitles.
+- **Entrance effects for every look:** fade, pop, zoom in, zoom out, bounce, slide up, swing and slow zoom, or none. Each look and effect shows a moving sample before you pick it.
+- **Fine control:** choose the language for each caption layer, the text size, the script colour, and where the video sits.
 - **Exports** a 1080p or 720p 9:16 video with the captions burned in, plus one `.srt` subtitle file per language.
 - **Light and dark themes.**
 
@@ -43,7 +45,15 @@ Everything runs on the phone. Speech recognition uses [whisper.cpp](https://gith
 |---|---|
 | <img src="docs/screenshots/07-style-options.png" width="220"> | <img src="docs/screenshots/08-export-done.png" width="220"> |
 
-Frames from an exported video, with the Hindi transcript on top and the tapped words "X" and "999" in red script:
+The six Shorts looks, from exported videos. Left to right, top to bottom: Shorts mix, Script below, Script on top, Small beside, Small above, Small below.
+
+<img src="docs/screenshots/10-shorts-looks.png" width="660" alt="The six Shorts caption looks">
+
+A word arriving with **Zoom in** (top) and **Zoom out** (bottom), frame by frame:
+
+<img src="docs/screenshots/11-zoom-effects.png" width="660" alt="Zoom in and zoom out effects frame by frame">
+
+The "Top transcript + word pop" look, with the Hindi transcript on top and the tapped words "X" and "999" in red script:
 
 <img src="docs/screenshots/09-exported-frames.png" width="660" alt="Frames from an exported video">
 
@@ -91,13 +101,14 @@ Without a signing key, builds are signed with the standard debug key. To sign wi
 | English letters | `engine/Romanize.kt` | Devanagari → Hinglish romanizer with schwa deletion; ICU transliteration for other scripts |
 | Translation | `engine/Translate.kt` | ML Kit on-device translation |
 | Projects | `data/` | One JSON file per project; each line keeps a word list with times for every language |
-| Captions | `render/CaptionRenderer.kt` | One Canvas renderer for both the live preview and the export |
+| Captions | `render/CaptionRenderer.kt` | One Canvas renderer for the live preview, the moving samples and the export; also draws the entrance effects |
+| Shorts layouts | `render/Lockup.kt` | Splits each line into short captions and picks the big, small and script words |
 | Preview | `ui/EditorScreen.kt` | Media3 ExoPlayer with a caption overlay |
 | Export | `render/Exporter.kt` | Media3 Transformer: 9:16 letterbox + per-frame caption overlay; `.srt` writer |
 
 The UI uses Kotlin and Jetpack Compose.
 
-**Fonts:** [Archivo](https://fonts.google.com/specimen/Archivo), [Hind](https://fonts.google.com/specimen/Hind), [Hind Madurai](https://fonts.google.com/specimen/Hind+Madurai) and [Kalam](https://fonts.google.com/specimen/Kalam), all under the SIL Open Font License.
+**Fonts:** [Archivo](https://fonts.google.com/specimen/Archivo), [Hind](https://fonts.google.com/specimen/Hind), [Hind Madurai](https://fonts.google.com/specimen/Hind+Madurai), [Kalam](https://fonts.google.com/specimen/Kalam) and [Great Vibes](https://fonts.google.com/specimen/Great+Vibes), all under the SIL Open Font License.
 
 ## Known limits
 - English words spoken in a Hindi sentence come out roughly in Hinglish ("norva" for "Nova"). Fix these with the line editor.
